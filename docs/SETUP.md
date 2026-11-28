@@ -13,7 +13,7 @@ Change them to match your install (older installs often live under `C:\Xilinx\Vi
 
 1. Download the **AMD Unified Installer** for Windows from the AMD/Xilinx download page.
 2. Choose **Vivado** → **Vivado ML Standard** (free). Standard is enough: it includes
-   the `xvlog` / `xelab` / `xsim` simulator and synthesis for Artix-7.
+   the `xvlog` / `xelab` / `xsim` simulator.
 3. In the device list you only need the families you target (e.g. *7 Series* for Artix-7).
    Deselecting the rest saves many GB.
 4. Finish the install and start Vivado once to confirm it opens.
