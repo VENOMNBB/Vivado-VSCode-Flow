@@ -191,22 +191,3 @@ del /q *.log *.jou *.pb *.wdb *.xml *.vcd *.str *.txt
 > ⚠ `make clean` deletes **every `*.txt` and `*.xml` in the project folder**.
 > Don't keep notes or test-vector files there. Put them in a subfolder, such as
 > `sim/vectors/` or `docs/`.
-
----
-
-## 4. Putting your projects under Git
-
-A common layout is one repo holding many projects, with the shared `.gitignore`
-at the root:
-
-```
-my-hdl-work/
-├── .gitignore             <- copy from this repo
-├── lab1_full_adder/       <- each one created with new_project.ps1
-├── lab2_alu/
-└── thesis_core/
-```
-
-Open each project folder in VS Code on its own (or add several to a multi-root
-workspace with **File → Add Folder to Workspace…**). Every folder keeps its own
-`.vscode/` settings and Ctrl+Shift+B task.
