@@ -1,0 +1,10 @@
+{
+  // VS Code shows "Install recommended extensions?" when this folder is opened.
+  // See docs/EXTENSIONS.md in the Vivado-VSCode-Flow repo.
+  "recommendations": [
+    "mshr-h.veriloghdl",
+    "surfer-project.surfer",
+    "lramseyer.vaporview"
+  ],
+  "unwantedRecommendations": []
+}

@@ -1,0 +1,30 @@
+# Vivado / xsim build output
+xsim.dir/
+.Xil/
+*.log
+*.jou
+*.pb
+*.wdb
+*.str
+webtalk*
+*_snap*
+vivado*.backup.*
+rtl_1/
+
+# Waveforms
+*.vcd
+*.fst
+*.ghw
+
+# TerosHDL / VUnit
+vunit_out/
+.teroshdl/
+
+# VS Code extension packaging
+*.vsix
+node_modules/
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store

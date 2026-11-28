@@ -1,0 +1,14 @@
+{
+  "verilog.linting.linter": "xvlog",
+  "verilog.linting.xvlog.arguments": "--sv",
+  "files.associations": {
+    "*.sv": "systemverilog",
+    "*.svh": "systemverilog",
+    "*.v": "verilog"
+  },
+  "editor.tabSize": 4,
+  "editor.insertSpaces": true,
+  "[makefile]": {
+    "editor.insertSpaces": false
+  }
+}
