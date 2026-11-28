@@ -26,7 +26,6 @@ All changes go into **User** variables, so you don't need administrator rights.
 | 2 | Folder that holds `make.exe` (see [§3](#3-gnu-make)) | `make` | **Required** |
 | 3 | `%LOCALAPPDATA%\Programs\Microsoft VS Code\bin` | `code` CLI, used by `make wave` / `make simwave` and `code --install-extension` | **Required** (the VS Code installer usually adds it) |
 | 4 | Python, e.g. `%LOCALAPPDATA%\Programs\Python\Python313` and its `Scripts` subfolder | TerosHDL (VUnit, edalize) | Optional, only for TerosHDL |
-| 5 | `C:\Program Files\nodejs` | `npx @vscode/vsce package`, which builds the DigitalJS `.vsix` | Optional, only to build that extension (the Node.js installer adds it) |
 
 ### Variables
 

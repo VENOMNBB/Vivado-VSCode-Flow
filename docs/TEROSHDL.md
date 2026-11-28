@@ -52,4 +52,4 @@ This is an upstream TerosHDL bug, not a problem with your install. Workarounds:
   interpreter set in *Python3 path*.
 - **Schematic viewer fails on latches or some SystemVerilog**: TerosHDL's built-in
   schematic uses a Yosys build that rejects some constructs. Use `make schematic`
-  (Vivado) or the DigitalJS panel with *Server side* synthesis instead.
+  (Vivado) or [DigitalJS Schematic Viewer](https://marketplace.visualstudio.com/items?itemName=VENOMNBB.digitaljs-schematic-viewer) with *Server Side* synthesis instead.

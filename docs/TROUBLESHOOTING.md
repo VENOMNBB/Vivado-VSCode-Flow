@@ -181,11 +181,11 @@ Don't use `&`, which in cmd means "run the next command", not "background".
   `set VIVADO_PART=xc7a35tcpg236-1` (cmd) or `$env:VIVADO_PART="xc7a35tcpg236-1"` (PowerShell).
 - Fix any syntax errors first. `make compile` reports them faster than Vivado does.
 
-### DigitalJS / Yosys WASM fails on a design with latches
+### DigitalJS Schematic Viewer: WebAssembly synthesis fails (e.g. on latches)
 
-The in-browser (WASM) Yosys build in DigitalJS can't handle some constructs, latches
-in particular. In the DigitalJS panel, choose **"Server side"** synthesis, or use
-`make schematic` (Vivado) for that design.
+The local (WebAssembly) Yosys build can't handle some constructs, latches in particular.
+Open the extension's Parameters sidebar, set the synthesis mode to **Server Side**, and
+synthesise again, or use `make schematic` (Vivado) for that design.
 
 ---
 
@@ -198,13 +198,3 @@ See [TEROSHDL.md](TEROSHDL.md). Short version:
   Makefile flow for simulation, and treat TerosHDL as optional.
 - **Python errors / missing modules:** `py -3.13 -m pip install vunit-hdl edalize`, then
   set TerosHDL's Python path to that interpreter.
-
----
-
-## Building the DigitalJS extension (`vsce package`)
-
-| Warning | Fix |
-| --- | --- |
-| `A 'repository' field is missing from the 'package.json' manifest file` | Add `"repository": { "type": "git", "url": "..." }` (already present) |
-| `LICENSE not found` | Add a `LICENSE` file next to `package.json` (already present) |
-| `This extension consists of N files... consider .vscodeignore` | Add a `.vscodeignore` (already present) |

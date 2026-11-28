@@ -28,7 +28,6 @@ make clean
 | [`examples/uvm_counter/`](examples/uvm_counter) | Minimal SystemVerilog + UVM example |
 | [`tools/setup_env.ps1`](tools/setup_env.ps1) | One-time Windows setup: PATH, `XILINX_VIVADO`, VS Code extensions, and checks |
 | [`tools/new_project.ps1`](tools/new_project.ps1) | PowerShell script that scaffolds a new project from a template |
-| [`extensions/digitaljs-online-vscode/`](extensions/digitaljs-online-vscode) | Small VS Code extension that opens DigitalJS Online in a side panel for interactive circuit diagrams |
 | [`docs/SETUP.md`](docs/SETUP.md) | **Step-by-step environment setup** (start here) |
 | [`docs/WINDOWS_ENV.md`](docs/WINDOWS_ENV.md) | Every Windows `PATH` entry and environment variable, how to set and verify them |
 | [`docs/EXTENSIONS.md`](docs/EXTENSIONS.md) | Every VS Code extension (required / recommended / optional) and supporting tool |
@@ -117,6 +116,18 @@ make schematic RTL_TOP=alu_top
 
 The Makefiles use `cmd.exe` commands (`rd`, `del`, `for /f`, `where`) and are
 Windows-only as written.
+
+## Companion extension
+
+For an interactive, simulatable circuit diagram of any `.v`/`.sv` file right inside VS Code, install
+**[DigitalJS Schematic Viewer](https://marketplace.visualstudio.com/items?itemName=VENOMNBB.digitaljs-schematic-viewer)** (`VENOMNBB.digitaljs-schematic-viewer`):
+
+```powershell
+code --install-extension VENOMNBB.digitaljs-schematic-viewer
+```
+
+It's listed in every template's `.vscode/extensions.json`, and `tools\setup_env.ps1` installs it.
+See [docs/EXTENSIONS.md](docs/EXTENSIONS.md#digitaljs-schematic-viewer).
 
 ## License
 

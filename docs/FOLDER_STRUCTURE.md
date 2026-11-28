@@ -15,7 +15,7 @@ Vivado-VSCode-Flow/
 │
 ├── README.md                       Overview, quick start, Makefile reference
 ├── LICENSE                         MIT
-├── .gitignore                      Ignores xsim/Vivado build output, waveforms, *.vsix
+├── .gitignore                      Ignores xsim/Vivado build output and waveforms
 │
 ├── docs/
 │   ├── SETUP.md                    Step-by-step setup (start here)
@@ -52,18 +52,13 @@ Vivado-VSCode-Flow/
 │       ├── sim/counter_tb.sv
 │       └── README.md
 │
-├── tools/
-│   ├── setup_env.ps1               One-time Windows setup: PATH, variables, extensions, checks
-│   └── new_project.ps1             Creates a new project from a template
-│
-└── extensions/
-    └── digitaljs-online-vscode/    Small VS Code extension: DigitalJS Online in a side tab
-        ├── package.json            Manifest (command: digitaljsOnline.open)
-        ├── extension.js            Webview + "copy file to clipboard" logic
-        ├── README.md
-        ├── LICENSE
-        └── .vscodeignore           Files left out of the .vsix
+└── tools/
+    ├── setup_env.ps1               One-time Windows setup: PATH, variables, extensions, checks
+    └── new_project.ps1             Creates a new project from a template
 ```
+
+The interactive schematic viewer used alongside this flow is published separately as
+[DigitalJS Schematic Viewer](https://marketplace.visualstudio.com/items?itemName=VENOMNBB.digitaljs-schematic-viewer); see [EXTENSIONS.md](EXTENSIONS.md#digitaljs-schematic-viewer).
 
 ### What each top-level folder is for
 
@@ -73,7 +68,6 @@ Vivado-VSCode-Flow/
 | `examples/` | No. Run them to check your setup. | Show that the flow works end to end. Copies of the templates plus a design. |
 | `docs/` | No | Documentation |
 | `tools/` | No | PowerShell helpers |
-| `extensions/` | Only to change the extension | Source of the DigitalJS panel; build it into a `.vsix` (see [EXTENSIONS.md](EXTENSIONS.md#digitaljs-online-panel-in-this-repo)) |
 
 > The two templates' `Makefile`, `settings.json`, `tasks.json` and
 > `schematic.tcl` are the exact files used day to day. The examples contain

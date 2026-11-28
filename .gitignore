@@ -20,10 +20,6 @@ rtl_1/
 vunit_out/
 .teroshdl/
 
-# VS Code extension packaging
-*.vsix
-node_modules/
-
 # OS
 Thumbs.db
 desktop.ini

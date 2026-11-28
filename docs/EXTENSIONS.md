@@ -11,11 +11,13 @@ code --install-extension mshr-h.veriloghdl
 # Waveform viewer (install at least one)
 code --install-extension surfer-project.surfer
 code --install-extension lramseyer.vaporview
+# Interactive schematic + simulation
+code --install-extension VENOMNBB.digitaljs-schematic-viewer
 # Optional
 code --install-extension teros-technology.teroshdl
 ```
 
-`tools\setup_env.ps1` runs the required and recommended ones for you (add
+`tools\setup_env.ps1` installs the required and recommended ones for you (add
 `-WithTerosHDL` for the optional one).
 
 Each template's `.vscode/extensions.json` also lists them, so when you open a
@@ -73,6 +75,35 @@ the correct view-type ID for whichever extension version you have.
 
 ---
 
+## Recommended: schematic viewer
+
+### DigitalJS Schematic Viewer
+
+| | |
+|---|---|
+| ID | `VENOMNBB.digitaljs-schematic-viewer` |
+| Marketplace | <https://marketplace.visualstudio.com/items?itemName=VENOMNBB.digitaljs-schematic-viewer> |
+| Gives you | Yosys synthesis of the current `.v`/`.sv` file, shown as an interactive circuit you can simulate: input toggles, clock stepping, and a waveform monitor |
+| Needs | Nothing on PATH. Internet for *Server Side* synthesis and for the rendering libraries; the *WebAssembly* mode synthesises locally (it downloads Yosys, about 50 MB, the first time) |
+
+```powershell
+code --install-extension VENOMNBB.digitaljs-schematic-viewer
+```
+
+Use it:
+
+- **Quick:** with a `.v`/`.sv` file open, click the DigitalJS icon at the top right of the editor
+  to synthesise with default settings (WebAssembly).
+- **With options:** click the DigitalJS icon in the Activity Bar, right-click the file →
+  **Open in DigitalJS**, or run **DigitalJS: Open in DigitalJS** from the Command Palette.
+  Set the options, then click **Synthesize Circuit**.
+
+It complements `make schematic`: Vivado shows the elaborated RTL netlist, while DigitalJS
+lets you click inputs and watch the circuit respond. If WebAssembly synthesis fails on a
+design (latches, for example), switch to *Server Side* or use `make schematic`.
+
+---
+
 ## Optional
 
 ### TerosHDL
@@ -98,28 +129,6 @@ Settings that matter:
 
 Full details: [TEROSHDL.md](TEROSHDL.md).
 
-### DigitalJS Online panel (in this repo)
-
-An interactive, clickable schematic of the current file in a VS Code tab. It isn't
-on the Marketplace; you build it from [`extensions/digitaljs-online-vscode`](../extensions/digitaljs-online-vscode).
-
-Needs **Node.js** (LTS), which adds `C:\Program Files\nodejs` to PATH:
-
-```powershell
-winget install OpenJS.NodeJS.LTS
-# reopen the terminal, then:
-cd extensions\digitaljs-online-vscode
-npx --yes @vscode/vsce package          # -> digitaljs-online-vscode-0.1.0.vsix
-code --install-extension .\digitaljs-online-vscode-0.1.0.vsix
-```
-
-Use it: right-click a `.v`/`.sv` file (in the editor or the Explorer) →
-**Open in DigitalJS Online**, or run **DigitalJS: Open in DigitalJS Online** from
-the Command Palette. The file is copied to the clipboard; paste it into the panel
-and click **Synthesize**.
-
-To remove it: `code --uninstall-extension local.digitaljs-online-vscode`.
-
 ---
 
 ## Supporting tools (not extensions)
@@ -131,7 +140,6 @@ To remove it: `code --uninstall-extension local.digitaljs-online-vscode`.
 | VS Code | <https://code.visualstudio.com>, with **Add to PATH** ticked | Editor plus the `code` CLI |
 | Git for Windows | `winget install Git.Git` | Version control. **Don't** add `Git\usr\bin` to PATH. |
 | Python 3 | `winget install Python.Python.3.13` | TerosHDL only |
-| Node.js LTS | `winget install OpenJS.NodeJS.LTS` | Building the DigitalJS `.vsix` only |
 
 ---
 

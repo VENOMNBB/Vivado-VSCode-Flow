@@ -6,7 +6,8 @@
     - Adds Vivado\bin (and the VS Code bin folder, if found) to the *User* PATH
     - Sets XILINX_VIVADO (and optionally VIVADO_PART) as *User* variables
     - Warns about sh.exe on PATH (it breaks the cmd.exe-based Makefiles)
-    - Installs the VS Code extensions (mshr-h, Surfer, VaporView; optional TerosHDL)
+    - Installs the VS Code extensions (mshr-h, Surfer, VaporView, DigitalJS Schematic Viewer;
+      optional TerosHDL)
     - Prints a verification report
 
     It is safe to run more than once: existing entries are left alone.
@@ -118,7 +119,8 @@ if (-not $CheckOnly) {
     if (-not $SkipExtensions) {
         Write-Step 'VS Code extensions'
         if (Get-Command code -ErrorAction SilentlyContinue) {
-            $exts = @('mshr-h.veriloghdl', 'surfer-project.surfer', 'lramseyer.vaporview')
+            $exts = @('mshr-h.veriloghdl', 'surfer-project.surfer', 'lramseyer.vaporview',
+                      'VENOMNBB.digitaljs-schematic-viewer')
             if ($WithTerosHDL) { $exts += 'teros-technology.teroshdl' }
             $installed = @(code --list-extensions) | ForEach-Object { $_.ToLowerInvariant() }
             foreach ($e in $exts) {

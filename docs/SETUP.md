@@ -94,7 +94,7 @@ make --version
 
 ## 5. Install the VS Code extensions
 
-Full list with settings, the optional ones and how to build the DigitalJS `.vsix`:
+Full list with the settings each one needs, and the optional ones:
 **[EXTENSIONS.md](EXTENSIONS.md)**. Every template also has a `.vscode/extensions.json`,
 so VS Code offers to install these when you open a project.
 
@@ -105,6 +105,7 @@ Open the Extensions view (**Ctrl+Shift+X**) and install:
 | **Verilog-HDL/SystemVerilog/Bluespec SystemVerilog** (mshr-h) | `mshr-h.veriloghdl` | Syntax highlighting, snippets, and **linting through `xvlog`** |
 | **Surfer** | `surfer-project.surfer` | Waveform viewer inside VS Code (opens `.vcd`) |
 | *or* **VaporView** | `lramseyer.vaporview` | Alternative waveform viewer, same job |
+| **DigitalJS Schematic Viewer** | `VENOMNBB.digitaljs-schematic-viewer` | Interactive circuit diagram and simulation of the open `.v`/`.sv` file |
 
 Or from a terminal:
 
@@ -112,14 +113,13 @@ Or from a terminal:
 code --install-extension mshr-h.veriloghdl
 code --install-extension surfer-project.surfer
 code --install-extension lramseyer.vaporview
+code --install-extension VENOMNBB.digitaljs-schematic-viewer
 ```
 
-Optional extras:
+Optional extra:
 
 - **TerosHDL** (`teros-technology.teroshdl`): documentation, state-machine viewer
   and more. It needs extra Python packages; see [TEROSHDL.md](TEROSHDL.md).
-- **DigitalJS Online panel** (this repo, [`extensions/digitaljs-online-vscode`](../extensions/digitaljs-online-vscode)):
-  interactive, clickable circuit diagrams in a VS Code side panel.
 
 If both Surfer and VaporView are installed, right-click a `.vcd` → **Open With…** →
 pick one → **Configure default editor for '*.vcd'**.

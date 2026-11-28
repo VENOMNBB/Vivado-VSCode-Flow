@@ -4,7 +4,8 @@
   "recommendations": [
     "mshr-h.veriloghdl",
     "surfer-project.surfer",
-    "lramseyer.vaporview"
+    "lramseyer.vaporview",
+    "VENOMNBB.digitaljs-schematic-viewer"
   ],
   "unwantedRecommendations": []
 }
