@@ -120,4 +120,4 @@ Windows-only as written.
 
 ## License
 
-[MIT](LICENSE) © Nayan Bikash Barman
+[MIT](LICENSE) © VENOMNBB
